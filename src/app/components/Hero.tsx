@@ -1,181 +1,148 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Typewriter } from 'react-simple-typewriter'
-import { MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, MapPin, ShieldCheck } from 'lucide-react'
+import { openProjectBrief } from '@/lib/brief-events'
 
-const TECH_TAGS = [
-  'React.js',
-  'Next.js',
-  'Node.js',
-  'NestJS',
-  '.NET Core',
-  'Python',
-  'Web Scraping',
-  'Playwright',
-  'PostgreSQL',
-  'AWS & Docker',
+const METRICS = [
+  { value: '4+ yrs', label: 'Production engineering' },
+  { value: '1,000+', label: 'Monthly leads automated' },
+  { value: '2–4 hrs', label: 'Direct response SLA' },
 ]
 
 export default function Hero() {
-  return (
-    <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24 min-h-[92vh] flex items-center">
-      {/* Ambient Radial Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] radial-glow-blue opacity-50 blur-3xl pointer-events-none" />
+  const scrollToStudio = () => {
+    const el = document.getElementById('project-studio')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      openProjectBrief()
+    }
+  }
 
+  return (
+    <section className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 min-h-[92vh] flex items-center">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
-          {/* Left Column: Hero Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Calm Positioning & Direct Conversion */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 text-left"
           >
-            {/* Status Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.04] text-xs text-slate-700 dark:text-zinc-300 font-medium mb-6">
+            {/* Availability Indicator */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md text-xs text-slate-700 dark:text-zinc-300 font-medium mb-7">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>Open for freelance · Ahmedabad</span>
+              <span>Available for select freelance &amp; retainer engagements</span>
             </div>
 
-            {/* Main H1 Title */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.08] mb-3">
-              Hi, I&apos;m<br />
-              <span className="text-sky-500 dark:text-sky-400">Saurabh Dantani</span>
-              <span className="sr-only"> — Freelance Full Stack &amp; Automation Developer in Ahmedabad, India</span>
+            {/* Primary Display Headline */}
+            <h1 className="text-4xl sm:text-6xl lg:text-[4.1rem] font-bold text-slate-900 dark:text-white tracking-[-0.035em] leading-[1.04] mb-6">
+              Calm, resilient software built to{' '}
+              <span className="text-sky-600 dark:text-sky-300">scale &amp; convert.</span>
             </h1>
 
-            {/* Typewriter Dynamic Subtitle */}
-            <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-sky-600 dark:text-sky-400/90 mb-5 flex items-center gap-2 h-9">
-              <Typewriter
-                words={[
-                  'Full-Stack Developer (4+ Yrs)',
-                  'NestJS & Node.js Engineer',
-                  'Web Automation Specialist',
-                  '.NET Core & Microservices',
-                  'AI & SaaS Architect',
-                ]}
-                loop
-                cursor
-                cursorStyle="|"
-                typeSpeed={50}
-                deleteSpeed={30}
-                delaySpeed={1600}
-              />
-            </div>
-
-            {/* Bio Paragraph */}
-            <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-              Freelance <strong className="text-slate-900 dark:text-white font-semibold">Full Stack, Backend &amp; Automation</strong> developer. Building production-grade web applications, backend microservices, real-time WebSocket platforms, and scrapers using{' '}
-              <strong className="text-slate-900 dark:text-white font-semibold">React, Next.js, Node.js, NestJS, .NET Core, Python &amp; AWS</strong>.
+            {/* Positioning Copy */}
+            <p className="text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed mb-8 max-w-2xl font-normal">
+              I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Saurabh Dantani</strong> — a full-stack, automation &amp; AI engineer based in Ahmedabad, working remotely worldwide. I design and ship{' '}
+              <span className="text-slate-800 dark:text-zinc-200 font-medium">
+                Next.js SaaS platforms, NestJS/.NET microservices, and Playwright data pipelines
+              </span>{' '}
+              built for real production loads.
             </p>
 
-            {/* Proof Badges */}
-            <div className="flex flex-wrap items-center gap-2 mb-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.03] text-xs text-slate-700 dark:text-zinc-300">
-                <span className="font-semibold text-slate-900 dark:text-white">Lead Gen CRM</span>
-                <span className="text-sky-600 dark:text-sky-400 font-medium">1000+ leads</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.03] text-xs text-slate-700 dark:text-zinc-300">
-                <span className="font-semibold text-slate-900 dark:text-white">IPO System</span>
-                <span className="text-sky-600 dark:text-sky-400 font-medium">Real-Time WebSocket</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.03] text-xs text-slate-700 dark:text-zinc-300">
-                <span className="font-semibold text-slate-900 dark:text-white">Medical RCM</span>
-                <span className="text-sky-600 dark:text-sky-400 font-medium">Production Automation</span>
-              </div>
+            {/* Primary Conversion Row */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-12">
+              <button
+                type="button"
+                onClick={scrollToStudio}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black font-semibold text-sm hover:opacity-90 transition-all shadow-lg shadow-slate-900/10 dark:shadow-white/5"
+              >
+                <span>Scope Your Project</span>
+                <ArrowDownRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openProjectBrief()}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-800 dark:text-zinc-100 font-medium text-sm backdrop-blur-md transition-all"
+              >
+                <span>Quick 30s Brief</span>
+                <ArrowUpRight className="w-4 h-4 text-sky-500" />
+              </button>
+
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                <span>Selected outcomes</span>
+                <span>↓</span>
+              </a>
             </div>
 
-            {/* Tech Tags */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {TECH_TAGS.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] text-xs text-slate-600 dark:text-zinc-400 font-medium hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 transition-colors"
-                >
-                  {tag}
-                </span>
+            {/* Restrained 3-Metric Proof Strip */}
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-7 border-t border-slate-200/80 dark:border-white/[0.08] max-w-xl">
+              {METRICS.map((m) => (
+                <div key={m.label}>
+                  <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    {m.value}
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1">
+                    {m.label}
+                  </div>
+                </div>
               ))}
-            </div>
-
-            {/* 3-Stat Counter Box */}
-            <div className="grid grid-cols-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] divide-x divide-slate-200 dark:divide-white/10 text-center max-w-lg mb-8 shadow-xs">
-              <div className="p-3.5">
-                <div className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">4+ Years</div>
-                <div className="text-[10px] sm:text-xs text-slate-500 dark:text-zinc-500 uppercase tracking-wider font-medium mt-1">Experience</div>
-              </div>
-              <div className="p-3.5">
-                <div className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">20+</div>
-                <div className="text-[10px] sm:text-xs text-slate-500 dark:text-zinc-500 uppercase tracking-wider font-medium mt-1">Projects</div>
-              </div>
-              <div className="p-3.5">
-                <div className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">15+</div>
-                <div className="text-[10px] sm:text-xs text-slate-500 dark:text-zinc-500 uppercase tracking-wider font-medium mt-1">Tech Stack</div>
-              </div>
-            </div>
-
-            {/* Action CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/projects"
-                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/30 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
-              >
-                <span>View Projects</span>
-                <span className="text-xs">↗</span>
-              </Link>
-
-              <Link
-                href="/contact"
-                className="px-6 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-800 dark:text-white font-semibold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xs"
-              >
-                <span>Get in Touch</span>
-              </Link>
             </div>
           </motion.div>
 
-          {/* Right Column: Rounded Portrait Frame with Ambient Radial Halo */}
+          {/* Right Column: Open Stage for 3D Three.js Sculpture + Subtle Studio Tag */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5 flex justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] lg:min-h-[470px] flex flex-col justify-between pointer-events-none"
           >
-            <div className="relative w-72 h-80 sm:w-96 sm:h-[460px] lg:w-[420px] lg:h-[480px]">
-              {/* Radial Blue Halo Glow behind portrait */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/25 via-sky-500/20 to-transparent blur-3xl pointer-events-none" />
+            {/* Minimal top architectural coordinate badge */}
+            <div className="flex justify-end">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200/70 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.02] backdrop-blur-md text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                <span>3D CORE · SCROLL SYNCED</span>
+              </div>
+            </div>
 
-              {/* Portrait Container */}
-              <div className="relative w-full h-full rounded-3xl overflow-hidden border border-slate-200 dark:border-white/12 bg-white dark:bg-zinc-950 shadow-xl dark:shadow-2xl">
-                <Image
-                  src="/image_1.jpeg"
-                  alt="Saurabh Dantani — Full Stack & Automation Developer"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 340px, 440px"
-                  className="object-cover object-top"
-                />
-                
-                {/* Subtle Vignette Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 dark:from-[#09090b]/80 via-transparent to-transparent" />
-
-                {/* Floating Micro Location Tag */}
-                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-white/90 dark:bg-black/60 backdrop-blur-md border border-slate-200/80 dark:border-white/10 flex items-center justify-between shadow-sm">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-sky-500 dark:text-sky-400" />
-                    <span className="text-xs font-semibold text-slate-900 dark:text-white">Ahmedabad, India</span>
+            {/* Bottom floating identity anchor (does not obscure 3D center) */}
+            <div className="pointer-events-auto mt-auto flex justify-center lg:justify-end">
+              <div className="w-full max-w-xs p-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0b0e14]/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex items-center gap-3.5">
+                <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/15">
+                  <Image
+                    src="/image_1.jpeg"
+                    alt="Saurabh Dantani"
+                    fill
+                    priority
+                    sizes="44px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                      Saurabh Dantani
+                    </span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   </div>
-                  <span className="text-[11px] text-slate-600 dark:text-zinc-400">Open Worldwide</span>
+                  <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
+                    <MapPin className="w-3 h-3 text-sky-500 shrink-0" />
+                    <span className="truncate">Ahmedabad · Remote Worldwide</span>
+                  </div>
                 </div>
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

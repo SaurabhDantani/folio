@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
@@ -7,14 +7,18 @@ import Footer from "./components/Footer";
 import AIChatbot from "./ai/AIChatbot";
 import ConnectPopup from "./components/ConnectPopup";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.saurabhdantani.work";
@@ -378,7 +382,7 @@ export default function RootLayout({
         {/* End Cloudflare Web Analytics */}
       </head>
       <body
-        className={`bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-zinc-100 transition-colors duration-300 antialiased ${geistSans.variable} ${geistMono.variable}`}
+        className={`bg-[#f7f8fa] text-slate-900 dark:bg-[#07090d] dark:text-zinc-100 transition-colors duration-300 antialiased selection:bg-sky-500/20 selection:text-sky-200 ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       >
         <ThemeProvider>
           <Navbar />

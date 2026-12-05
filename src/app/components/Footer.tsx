@@ -6,7 +6,7 @@ import { FaLinkedinIn, FaGithub, FaXTwitter } from 'react-icons/fa6'
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-slate-200 dark:border-white/[0.08] bg-slate-100/70 dark:bg-[#09090b] text-slate-600 dark:text-zinc-400 pt-16 pb-12 transition-colors duration-300" role="contentinfo">
+    <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-[#f7f8fa]/95 dark:bg-[#07090d]/95 backdrop-blur-xl text-slate-600 dark:text-zinc-400 pt-16 pb-12 transition-colors duration-300" role="contentinfo">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main 4-Column Grid */}

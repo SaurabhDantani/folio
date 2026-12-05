@@ -1,29 +1,24 @@
 import Hero from "./components/Hero";
-import LocationGEOSection from "./components/LocationGEOSection";
-import AboutBentoSection from "./components/AboutBentoSection";
+import Projects from "./components/Projects";
 import ServicesSection from "./components/ServicesSection";
 import JourneySection from "./components/JourneySection";
-import SkillsSection from "./components/SkillsSection";
-import Projects from "./components/Projects";
 import TestimonialsSection from "./components/TestimonialsSection";
 import FAQSection from "./components/FAQSection";
-import CTABanner from "./components/CTABanner";
+import LeadStudioSection from "./components/LeadStudioSection";
 import ScrollToTop from "./components/ScrollToTop";
+import HomeExperience from "./components/HomeExperience";
 
 export default function Home() {
   return (
-    <>
+    <HomeExperience>
       <Hero />
-      <LocationGEOSection />
-      <AboutBentoSection />
+      <Projects />
       <ServicesSection />
       <JourneySection />
-      <SkillsSection />
-      <Projects />
       <TestimonialsSection />
       <FAQSection />
-      <CTABanner />
+      <LeadStudioSection />
       <ScrollToTop />
-    </>
+    </HomeExperience>
   );
 }
